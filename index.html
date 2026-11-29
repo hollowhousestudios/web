@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">   <!-- el navegador arranca con fondo oscuro y no se ve el flash blanco (Vic, 28 nov 2026) -->
+<meta name="theme-color" content="#0a0a0a">
 <title>Hollow House Studios</title>
 <meta name="description" content="Hollow House Studios is an independent studio in New York, home of VEEX, REEX and Breakdown Sessions.">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
@@ -11,9 +13,6 @@
 <meta property="og:title" content="Hollow House Studios">
 <meta property="og:description" content="An independent studio in New York, home of VEEX, REEX and Breakdown Sessions.">
 <meta property="og:image" content="https://hollowhousestudios.com/icon-512.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tilt+Warp&family=Jost:wght@400;500;600&family=EB+Garamond:wght@600&display=swap" rel="stylesheet">
 <script>
   // modo guardado o el del sistema, antes de pintar (para que no parpadee)
   (function(){ var m=null; try{ m=localStorage.getItem('hh-modo'); }catch(e){}
@@ -22,7 +21,8 @@
 </script>
 <style>
   :root { --fondo:#ffffff; --tinta:#111111; --suave:#555555; --linea:#e2e2e2; }
-  :root[data-modo="dark"] { --fondo:#0a0a0a; --tinta:#ffffff; --suave:#a8a8a8; --linea:#262626; }
+  :root[data-modo="light"] { color-scheme:light; }
+  :root[data-modo="dark"] { color-scheme:dark; --fondo:#0a0a0a; --tinta:#ffffff; --suave:#a8a8a8; --linea:#262626; }
   * { box-sizing:border-box; }
   html, body { margin:0; background:var(--fondo); color:var(--tinta); font-family:Jost, sans-serif; }
   /* toda la página cabe en la pantalla: la portada ocupa lo que sobra y los proyectos quedan pegados abajo */
@@ -88,6 +88,9 @@
     .pie { padding:9px 18px; font-size:11px; }
   }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tilt+Warp&family=Jost:wght@400;500;600&family=EB+Garamond:wght@600&display=swap" rel="stylesheet">
 </head>
 <body class="con-logos">
 <div class="carrusel"><div class="panel panel-portada"><header class="barra">
