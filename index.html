@@ -69,10 +69,10 @@
   .sigue { display:none; }
   .carrusel, .panel { display:contents; }
   @media (max-width:760px) {
-    html { scroll-snap-type:y proximity; scroll-behavior:smooth; }   /* proximity: ya no jala de vuelta a la portada al deslizar (Vic, 28 nov 2026) */
+    html { scroll-behavior:smooth; }   /* el imán ahora es por dirección (script abajo): bajar lleva a los proyectos y subir a la portada, sin devolverte (Vic, 1 dic 2026) */
     body { display:block; min-height:0; }
     .carrusel { display:block; }
-    .panel { display:flex; flex-direction:column; height:100vh; height:100svh; scroll-snap-align:start; }   /* svh: alto fijo; con dvh la pantalla cambiaba de tamaño al esconderse la barra y daba el salto (Vic, 28 nov 2026) */
+    .panel { display:flex; flex-direction:column; height:100vh; height:100svh; }   /* svh: alto fijo; con dvh la pantalla cambiaba de tamaño al esconderse la barra y daba el salto (Vic, 28 nov 2026) */
     .panel-portada .hero { flex:1; min-height:0; position:relative; }
     .sigue { display:flex; align-items:center; justify-content:center; position:absolute; left:50%; bottom:22px; transform:translateX(-50%); width:36px; height:36px; font-size:17px; text-decoration:none; color:var(--tinta); }
     .barra { padding:16px 18px 0; }
@@ -150,6 +150,34 @@
   }
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(ajustarBS);
   addEventListener('resize', ajustarBS);
+</script>
+<script>
+  // imán por dirección en el celular (Vic, 1 dic 2026): si sueltas entre la portada y los proyectos,
+  // termina de bajar si ibas bajando o vuelve arriba si ibas subiendo. Dentro de los proyectos el scroll es libre.
+  (function(){
+    var mq = matchMedia('(max-width:760px)'), dest = document.getElementById('proyectos');
+    if (!dest) return;
+    var base = scrollY, tocando = false, auto = false, t = null;
+    function fin(){
+      if (!mq.matches) { base = scrollY; return; }
+      if (tocando) return;
+      var y = scrollY, top = dest.offsetTop;
+      if (auto) { auto = false; base = y; return; }
+      if (y > 2 && y < top - 2) {
+        auto = true;
+        scrollTo({ top: (y > base ? top : 0), behavior: 'smooth' });
+        return;
+      }
+      base = y;
+    }
+    function programar(){ clearTimeout(t); t = setTimeout(fin, 140); }
+    addEventListener('touchstart', function(){ tocando = true; clearTimeout(t); }, { passive:true });
+    addEventListener('touchend', function(){ tocando = false; programar(); }, { passive:true });
+    addEventListener('touchcancel', function(){ tocando = false; programar(); }, { passive:true });
+    addEventListener('scroll', programar, { passive:true });
+    var flecha = document.querySelector('.sigue');
+    if (flecha) flecha.addEventListener('click', function(){ auto = true; });
+  })();
 </script>
 </body>
 </html>
