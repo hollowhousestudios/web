@@ -90,11 +90,11 @@
     .p a { font-size:13.5px; }
     .pie { padding:9px 18px; font-size:11px; }
   }
-  /* Entrada (Vic, 28 nov 2026, opción C relámpago): el logo espera a estar cargado y se apaga y prende rápido mientras se enfoca, sin vibrar; enfocado queda quieto */
+  /* Entrada (Vic, 11 dic 2026, opción A): el logo espera a estar cargado y se enfoca suave, sin parpadeo */
   .js .hero img, .js .frase { opacity:0; }
-  .js.listo .hero img { animation:hhRelampago 1.4s steps(1,end) both; }
+  .js.listo .hero img { animation:hhEnfoca 1.4s cubic-bezier(.2,.8,.2,1) both; }
   .js.listo .frase { animation:hhAparece .6s ease-out .5s both; }
-  @keyframes hhRelampago { 0% { opacity:0; filter:blur(8px) brightness(1); } 6% { opacity:1; filter:blur(7.5px) brightness(1.6); } 10% { opacity:0; filter:blur(7px) brightness(1); } 15% { opacity:1; filter:blur(6.5px) brightness(1.8); } 19% { opacity:0.05; filter:blur(6px) brightness(1); } 25% { opacity:1; filter:blur(5px) brightness(1.6); } 29% { opacity:0; filter:blur(4.5px) brightness(1); } 36% { opacity:1; filter:blur(4px) brightness(1.5); } 40% { opacity:0.1; filter:blur(3.5px) brightness(1); } 48% { opacity:1; filter:blur(2.8px) brightness(1.4); } 52% { opacity:0; filter:blur(2.4px) brightness(1); } 60% { opacity:1; filter:blur(1.8px) brightness(1.3); } 64% { opacity:0.2; filter:blur(1.4px) brightness(1); } 68% { opacity:.35; filter:blur(1.4px) brightness(1); animation-timing-function:ease-out; } 100% { opacity:1; filter:blur(0px) brightness(1); } }
+  @keyframes hhEnfoca { 0% { opacity:0; filter:blur(10px); } 100% { opacity:1; filter:blur(0px); } }
   @keyframes hhAparece { from { opacity:0; } to { opacity:1; } }
   @media (prefers-reduced-motion:reduce) { .js.listo .hero img, .js.listo .frase { animation:none; opacity:1; } }
 </style>
@@ -118,7 +118,7 @@
 
 <div class="lista">
     <div class="p"><span class="b" style="background:#7C3AED"></span><img class="lg vx-claro" src="veex-claro.svg" alt=""><img class="lg vx-oscuro" src="veex-oscuro.svg" alt=""><h2>VEEX</h2><p>Verified Exchange is a marketplace to buy, sell and trade collectibles with confidence, across all the major collecting categories. Protected payments are held until the item arrives, sellers build a reputation with every trade, and the community shares its finds in the Gallery and the Forum. Built by collectors. Run by collectors.</p><a href="https://veexapp.com">veexapp.com →</a></div>
-    <div class="p"><span class="b" style="background:#F5B700"></span><span class="lg lg-16">1646 C<span style="margin-left:-.035em">O</span>.</span><h2>1646 Co.</h2><p>1646 Co. designs websites, logos and apps for small businesses. From a single page with your menu and a contact form to a full brand and the app your business runs on, every project is built from scratch, quoted to fit, and looked after once it goes live. Named after the year Brooklyn began. Made in Brooklyn, working everywhere.</p><a href="https://1646co.com">1646co.com →</a></div>
+    <div class="p"><span class="b" style="background:#EE7D36"></span><span class="lg lg-16">1646 C<span style="margin-left:-.035em">O</span>.</span><h2>1646 Co.</h2><p>1646 Co. designs websites, logos and apps for small businesses. From a single page with your menu and a contact form to a full brand and the app your business runs on, every project is built from scratch, quoted to fit, and looked after once it goes live. Named after the year Brooklyn began. Made in Brooklyn, working everywhere.</p><a href="https://1646co.com">1646co.com →</a></div>
     <div class="p"><span class="b" style="background:#ede9e1;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)"></span><span class="lg lg-bs">Breakdown Sessions</span><h2>Breakdown Sessions</h2><p>Breakdown Sessions is a Spanish-language podcast about rock and metal. Each episode dives into the music, its history and the people behind it, from the songs that shaped generations to stories from the scene and conversations with musicians and fans. The first season is available now, with a new season coming soon.</p><a href="https://breakdownsessions.com">breakdownsessions.com →</a></div>
 </div>
 
