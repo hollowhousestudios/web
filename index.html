@@ -225,7 +225,7 @@ addEventListener('scroll', cuadro, { passive:true }); addEventListener('resize',
         const aparece = Math.min(1, Math.max(0, (t * 520 - c.d) / 260));
         const cerca = on ? Math.max(0, 1 - Math.hypot(c.x - lx, c.y - ly) / R) : 0;
         c.v += ((cerca * cerca) - c.v) * .14;
-        const a = aparece * (.024 + c.v * .23);
+        const a = aparece * (.014 + c.v * .30); // 19 dic (Vic): casi invisibles y un poco mas oscuras con el mouse
         if (a < .004) continue;
         const s = TAM * (1 + c.v * .18) / 80;
         cx.setTransform(dpr * s, 0, 0, dpr * s, dpr * (c.x - 60 * s), dpr * (c.y - 60 * s));
