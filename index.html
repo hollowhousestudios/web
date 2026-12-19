@@ -205,8 +205,14 @@ addEventListener('scroll', cuadro, { passive:true }); addEventListener('resize',
     for (let j = 0; j < filas; j++) for (let i = 0; i < cols; i++) {
       const x = ox + i * paso + (j % 2 ? paso / 2 : 0), y = oy + j * paso;
       const d = Math.hypot(x - W / 2, y - H / 2);
+      if (tapa(x, y)) continue;
       celdas.push({ x, y, d, v: 0 });
     }
+  }
+  // 19 dic (Vic): sin casitas en la franja de arriba (casita, enlaces, "Brooklyn, NY" y la hora) para que no se mezclen con los textos
+  function tapa(x, y){
+    const c = cv.getBoundingClientRect(), b = document.querySelector('.top').getBoundingClientRect();
+    return y < b.bottom - c.top + 6;
   }
   medir(); addEventListener('resize', medir);
   addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { mx = e.clientX; my = e.clientY; hay = true; vioMouse = true; } }, { passive: true });
