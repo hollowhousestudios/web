@@ -209,12 +209,18 @@ addEventListener('scroll', cuadro, { passive:true }); addEventListener('resize',
       celdas.push({ x, y, d, v: 0 });
     }
   }
-  // 19 dic (Vic): sin casitas en la franja de arriba (casita, enlaces, "Brooklyn, NY" y la hora) para que no se mezclen con los textos
+  // 19 dic (Vic): sin casitas solo detras de lo que tiene texto: la casita con Work/About/Contact, "Brooklyn, NY"
+  // con la hora, el logo grande y la frase de abajo; en todo lo demas si hay casitas.
   function tapa(x, y){
-    const c = cv.getBoundingClientRect(), b = document.querySelector('.top').getBoundingClientRect();
-    return y < b.bottom - c.top + 6;
+    const c = cv.getBoundingClientRect();
+    return ['.top .izq', '#reloj', '#zoom', '#lema'].some((q) => {
+      const el = document.querySelector(q); if (!el) return false;
+      let b = el.getBoundingClientRect(), m = 12;
+      if (q === '#lema' || q === '#reloj') { const r = document.createRange(); r.selectNodeContents(el); b = r.getBoundingClientRect(); } // solo lo que ocupa el texto
+      return x > b.left - c.left - m && x < b.right - c.left + m && y > b.top - c.top - m && y < b.bottom - c.top + m;
+    });
   }
-  medir(); addEventListener('resize', medir);
+  medir(); addEventListener('resize', medir); if (document.fonts) document.fonts.ready.then(medir);
   addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { mx = e.clientX; my = e.clientY; hay = true; vioMouse = true; } }, { passive: true });
   document.addEventListener('pointerleave', () => { hay = false; });
   // empiezan a salir cuando el logo ya se armó
