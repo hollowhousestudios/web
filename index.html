@@ -31,7 +31,7 @@ a{color:inherit;text-decoration:none}
 
 
 /* portada blanca con el logo; al bajar, se entra por el palo del medio de la casita y todo queda negro */
-.escena{position:relative;height:155vh;background:#fff}
+.escena{position:relative;height:205vh;background:#fff}
 .pega{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
 .zoom{width:min(760px,84vw);will-change:transform}
 .logo{display:block;width:100%;height:auto;overflow:visible}
@@ -171,7 +171,9 @@ function bajar(){
   lema.style.opacity = baja.style.opacity = String(Math.max(0, 1 - p * 6)); document.getElementById('casitas').style.opacity = String(Math.max(0, 1 - p * 3));
   barra.classList.toggle('oscura', e > .55);
 }
-addEventListener('scroll', bajar, { passive:true }); addEventListener('resize', bajar); bajar();
+// 19 dic (Vic): recorrido un poco mas largo (205vh) y un solo calculo por cuadro para que el scroll no vaya a tirones
+let pide = false; const cuadro = () => { if (!pide) { pide = true; requestAnimationFrame(() => { pide = false; bajar(); }); } };
+addEventListener('scroll', cuadro, { passive:true }); addEventListener('resize', cuadro); bajar();
 
 
 
