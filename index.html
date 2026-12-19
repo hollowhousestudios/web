@@ -179,7 +179,7 @@ function bajar(p){
 let pAhora = meta(), corre = false;
 function paso(){
   const p = meta(), dif = p - pAhora;
-  pAhora = (quieto || Math.abs(dif) < .0005) ? p : pAhora + dif * .14;
+  pAhora = (quieto || Math.abs(dif) < .0005) ? p : pAhora + dif * .06;
   bajar(pAhora);
   corre = pAhora !== p; if (corre) requestAnimationFrame(paso);
 }
