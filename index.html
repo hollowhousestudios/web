@@ -70,7 +70,9 @@ a{color:inherit;text-decoration:none}
 .ficha h3 .g{display:block;color:var(--gris);transition:opacity .3s}
 .ficha p{margin:auto 0 0;max-width:330px;color:#a9a9a5;font-size:14px;line-height:1.55}
 .ficha .meta{margin-top:22px;display:flex;align-items:center;gap:12px;font-size:12px;color:var(--gris)}
-.ficha .meta b{display:block;color:var(--ink);font-weight:500}
+.ficha .meta b,.ficha .meta .f-link{display:block;color:var(--ink);font-weight:500}
+.ficha .meta .f-link{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.35)}
+.ficha .meta .f-link:hover{text-decoration-color:currentColor}
 .ficha .mini{width:34px;height:34px;flex:none}
 .ficha .pie-f{padding-bottom:40px}
 .tarjetas{display:flex;flex-direction:column;gap:14px;padding-top:14px}
@@ -130,13 +132,13 @@ a{color:inherit;text-decoration:none}
     <h3>Our work <span class="g" id="f-nom">VEEX</span></h3>
     <div class="pie-f">
       <p id="f-txt">A marketplace to buy, sell and trade collectibles, with payments protected until the item arrives. Built by collectors.</p>
-      <div class="meta"><span id="f-mini" class="mini" style="background:#7C3AED"></span><span><b id="f-dom">veexapp.com</b><span id="f-tag">2026. Marketplace</span></span></div>
+      <div class="meta"><span id="f-mini" class="mini" style="background:#7C3AED"></span><span><a id="f-dom" class="f-link" href="https://veexapp.com">veexapp.com</a><span id="f-tag">2026. Marketplace</span></span></div>
     </div>
   </div>
   <div class="tarjetas">
-    <a class="tarjeta t-vx" id="t-vx" href="https://veexapp.com" style="background:#7C3AED" data-nom="VEEX" data-txt="A marketplace to buy, sell and trade collectibles, with payments protected until the item arrives. Built by collectors." data-dom="veexapp.com" data-tag="2026. Marketplace" data-c="#7C3AED"><span class="pantalla"><img src="img/veex.jpg" alt="VEEX website"></span><span class="ir">veexapp.com</span></a><p class="cap"><b>VEEX</b>A marketplace to buy, sell and trade collectibles, with payments protected until the item arrives.</p>
-    <a class="tarjeta t-16" id="t-16" href="https://1646co.com" style="background:#EE7D36" data-nom="1646 Co." data-txt="Websites, logos and platforms for businesses and brands, built from scratch. Named after the year Brooklyn began." data-dom="1646co.com" data-tag="2026. Design studio" data-c="#EE7D36"><span class="pantalla"><img src="img/1646.jpg" alt="1646 Co. website"></span><span class="ir">1646co.com</span></a><p class="cap"><b>1646 Co.</b>Websites, logos and platforms for businesses and brands, built from scratch.</p>
-    <a class="tarjeta t-bs" id="t-bs" href="https://breakdownsessions.com" style="background:#7C5C78" data-nom="Breakdown Sessions" data-txt="A Spanish-language podcast about rock and metal: the songs, the albums and the people behind them. Season 2 is out now." data-dom="breakdownsessions.com" data-tag="2026. Podcast" data-c="#7C5C78"><span class="pantalla"><img src="img/bs.jpg" alt="Breakdown Sessions website"></span><span class="ir">breakdownsessions.com</span></a><p class="cap"><b>Breakdown Sessions</b>A Spanish-language podcast about rock and metal. Season 2 is out now.</p>
+    <a class="tarjeta t-vx" id="t-vx" href="https://veexapp.com" style="background:#7C3AED" data-nom="VEEX" data-txt="A marketplace to buy, sell and trade collectibles, with payments protected until the item arrives. Built by collectors." data-dom="veexapp.com" data-tag="2026. Marketplace" data-c="#7C3AED"><span class="pantalla"><img src="img/veex.jpg" alt="VEEX website"></span><span class="ir">veexapp.com</span></a><p class="cap"><a href="https://veexapp.com"><b>VEEX</b></a>A marketplace to buy, sell and trade collectibles, with payments protected until the item arrives.</p>
+    <a class="tarjeta t-16" id="t-16" href="https://1646co.com" style="background:#EE7D36" data-nom="1646 Co." data-txt="Websites, logos and platforms for businesses and brands, built from scratch. Named after the year Brooklyn began." data-dom="1646co.com" data-tag="2026. Design studio" data-c="#EE7D36"><span class="pantalla"><img src="img/1646.jpg" alt="1646 Co. website"></span><span class="ir">1646co.com</span></a><p class="cap"><a href="https://1646co.com"><b>1646 Co.</b></a>Websites, logos and platforms for businesses and brands, built from scratch.</p>
+    <a class="tarjeta t-bs" id="t-bs" href="https://breakdownsessions.com" style="background:#7C5C78" data-nom="Breakdown Sessions" data-txt="A Spanish-language podcast about rock and metal: the songs, the albums and the people behind them. Season 2 is out now." data-dom="breakdownsessions.com" data-tag="2026. Podcast" data-c="#7C5C78"><span class="pantalla"><img src="img/bs.jpg" alt="Breakdown Sessions website"></span><span class="ir">breakdownsessions.com</span></a><p class="cap"><a href="https://breakdownsessions.com"><b>Breakdown Sessions</b></a>A Spanish-language podcast about rock and metal. Season 2 is out now.</p>
   </div>
 </section>
 
@@ -231,7 +233,7 @@ hora(); setInterval(hora, 15000);
 const tarj = document.querySelectorAll('.tarjeta[data-nom]');
 const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const d = e.target.dataset;
   document.getElementById('f-nom').textContent = d.nom; document.getElementById('f-txt').textContent = d.txt;
-  document.getElementById('f-dom').textContent = d.dom; document.getElementById('f-tag').textContent = d.tag;
+  const fd = document.getElementById('f-dom'); fd.textContent = d.dom; fd.href = 'https://' + d.dom; document.getElementById('f-tag').textContent = d.tag;
   document.getElementById('f-mini').style.background = d.c; }), { rootMargin:'-45% 0px -45% 0px' });
 tarj.forEach(t => io.observe(t));
 </script>
