@@ -159,8 +159,8 @@ esc.classList.add('h-' + H);
 if (H === 'a') { const arma = () => esc.classList.add('arma'); (document.fonts ? document.fonts.ready : Promise.resolve()).then(arma); setTimeout(arma, 2500); }
 
 // entrar por el palo del medio: punto (248, 360) del logo
-function bajar(){
-  const tope = esc.offsetHeight - innerHeight, p = Math.min(1, Math.max(0, scrollY / tope));
+function meta(){ const tope = esc.offsetHeight - innerHeight; return Math.min(1, Math.max(0, scrollY / tope)); }
+function bajar(p){
   const q = Math.min(1, Math.max(0, (p - .03) / .9)), e = q * q * (3 - 2 * q);
   const ox = 248 / 2476 * 100, oy = 360 / 468 * 100;
   const lw = zoom.offsetWidth, zr = zoom.getBoundingClientRect(), ox_ = zr.left + lw * 248 / 2476, oy_ = zr.top + zr.height * 360 / 468;
@@ -174,8 +174,17 @@ function bajar(){
   barra.classList.toggle('oscura', e > .55);
 }
 // 19 dic (Vic): recorrido un poco mas largo (205vh) y un solo calculo por cuadro para que el scroll no vaya a tirones
-let pide = false; const cuadro = () => { if (!pide) { pide = true; requestAnimationFrame(() => { pide = false; bajar(); }); } };
-addEventListener('scroll', cuadro, { passive:true }); addEventListener('resize', cuadro); bajar();
+// 19 dic (Vic): la ruedita del mouse baja a saltos; el zoom no salta con ella sino que la sigue suave (se acerca
+// un poco cada cuadro a donde va el scroll), asi se siente continuo. Sin animacion si la persona pidio menos movimiento.
+let pAhora = meta(), corre = false;
+function paso(){
+  const p = meta(), dif = p - pAhora;
+  pAhora = (quieto || Math.abs(dif) < .0005) ? p : pAhora + dif * .14;
+  bajar(pAhora);
+  corre = pAhora !== p; if (corre) requestAnimationFrame(paso);
+}
+const cuadro = () => { if (!corre) { corre = true; requestAnimationFrame(paso); } };
+addEventListener('scroll', cuadro, { passive:true }); addEventListener('resize', cuadro); bajar(pAhora);
 
 
 
