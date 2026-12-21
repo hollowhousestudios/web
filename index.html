@@ -36,9 +36,13 @@ a{color:inherit;text-decoration:none}
 /* portada blanca con el logo; al bajar, se entra por el palo del medio de la casita y todo queda negro */
 .escena{position:relative;height:205vh;background:#fff}
 .pega{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
-.zoom{width:min(760px,84vw)}
+.zoom{width:min(760px,84vw);transform:translateY(calc(-1 * var(--sube)))}
+/* 21 dic (Vic): en el telefono el logo se veia bajo. La portada mide la pantalla grande (100lvh, sin barras de Safari)
+   pero se ve con las barras puestas, asi que el centro quedaba mas abajo; ademas la frase de abajo cargaba el conjunto.
+   --sube lo sube a la mitad de lo que se ve, con logo y frase juntos centrados. En compu queda igual (0). */
+:root{--sube:0px}
 .logo{display:block;width:100%;height:auto;overflow:visible}
-.lema{position:absolute;left:0;right:0;top:calc(50% + min(760px,84vw)*468/2476/2 + 26px);margin:0;text-align:center;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#666}
+.lema{position:absolute;left:0;right:0;top:calc(50% - var(--sube) + min(760px,84vw)*468/2476/2 + 26px);margin:0;text-align:center;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#666}
 .baja{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:12px;color:#888}
 .top{color:#111;transition:color .3s,background .3s}
 .top nav{color:#555}
@@ -99,6 +103,7 @@ a{color:inherit;text-decoration:none}
   .cap{display:block;margin:12px 0 34px;font-size:14px;line-height:1.5;color:#a9a9a5}
   .cap b{display:block;color:var(--ink);font-weight:400;font-size:20px;margin-bottom:4px}
   .lema{font-size:9px;letter-spacing:.22em}
+  :root{--sube:calc((100lvh - 100svh) / 2 + 19px)}
   .frase{padding-top:28px}
 }
 
@@ -258,12 +263,22 @@ function hora(){ reloj.textContent = 'Brooklyn, NY  ' + new Date().toLocaleTimeS
 hora(); setInterval(hora, 15000);
 
 // la ficha de la izquierda cambia según la tarjeta que está en el centro
-const tarj = document.querySelectorAll('.tarjeta[data-nom]');
-const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const d = e.target.dataset;
+// 21 dic (Vic): antes con IntersectionObserver; al bajar rapido se saltaba una tarjeta y la ficha quedaba con el
+// proyecto equivocado (1646 con el texto de Breakdown). Ahora en cada cuadro de scroll se mira cual tarjeta tiene
+// su centro mas cerca del centro de la pantalla y solo se cambia la ficha si cambio la tarjeta.
+const tarj = [...document.querySelectorAll('.tarjeta[data-nom]')];
+let fichaDe = null, fichaPend = false;
+function ficha(){
+  fichaPend = false;
+  const mid = innerHeight / 2; let mejor = tarj[0], dist = Infinity;
+  for (const t of tarj) { const r = t.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < dist) { dist = d; mejor = t; } }
+  if (mejor === fichaDe) return; fichaDe = mejor; const d = mejor.dataset;
   document.getElementById('f-nom').textContent = d.nom; document.getElementById('f-txt').textContent = d.txt;
   const fd = document.getElementById('f-dom'); fd.textContent = d.dom; fd.href = 'https://' + d.dom; document.getElementById('f-tag').textContent = d.tag;
-  document.getElementById('f-mini').style.background = d.c; }), { rootMargin:'-45% 0px -45% 0px' });
-tarj.forEach(t => io.observe(t));
+  document.getElementById('f-mini').style.background = d.c;
+}
+const pideFicha = () => { if (!fichaPend) { fichaPend = true; requestAnimationFrame(ficha); } };
+addEventListener('scroll', pideFicha, { passive:true }); addEventListener('resize', pideFicha); ficha();
 </script>
 </body>
 </html>
