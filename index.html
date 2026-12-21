@@ -40,9 +40,9 @@ a{color:inherit;text-decoration:none}
 /* 21 dic (Vic): en el telefono el logo se veia bajo. La portada mide la pantalla grande (100lvh, sin barras de Safari)
    pero se ve con las barras puestas, asi que el centro quedaba mas abajo; ademas la frase de abajo cargaba el conjunto.
    --sube lo sube a la mitad de lo que se ve, con logo y frase juntos centrados. En compu queda igual (0). */
-:root{--sube:0px}
+:root{--sube:0px;--hueco:26px}
 .logo{display:block;width:100%;height:auto;overflow:visible}
-.lema{position:absolute;left:0;right:0;top:calc(50% - var(--sube) + min(760px,84vw)*468/2476/2 + 26px);margin:0;text-align:center;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#666}
+.lema{position:absolute;left:0;right:0;top:calc(50% - var(--sube) + min(760px,84vw)*468/2476/2 + var(--hueco));margin:0;text-align:center;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#666}
 .baja{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:12px;color:#888}
 .top{color:#111;transition:color .3s,background .3s}
 .top nav{color:#555}
@@ -103,7 +103,7 @@ a{color:inherit;text-decoration:none}
   .cap{display:block;margin:12px 0 34px;font-size:14px;line-height:1.5;color:#a9a9a5}
   .cap b{display:block;color:var(--ink);font-weight:400;font-size:20px;margin-bottom:4px}
   .lema{font-size:9px;letter-spacing:.22em}
-  :root{--sube:calc((100lvh - 100svh) / 2 + 19px)}
+  :root{--sube:calc((100lvh - 100svh) / 2 + 13px);--hueco:14px} /* 21 dic (Vic): la frase mas pegada al logo */
   .frase{padding-top:28px}
 }
 
